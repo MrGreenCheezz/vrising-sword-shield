@@ -1,130 +1,137 @@
-# «Меч и щит» (SwordShield) для V Rising
+# Sword and Shield (SwordShield) for V Rising
 
-Мод из двух частей (сервер + клиент) для V Rising на BepInEx IL2CPP. Добавляет два новых вида оружия:
+A two-part mod (server + client) for V Rising on BepInEx IL2CPP. It adds two new weapon types:
 
-- **Меч и щит** — меч в правой руке, щит на левой, свои анимации, парирование и удар щитом.
-- **Метательные топоры** — топоры, которые бросают, а они возвращаются к хозяину.
+- **Sword and shield** — a sword in the right hand and a shield on the left arm, with its own animations, a parry
+  and a shield bash.
+- **Throwing axes** — axes you throw, and they come back to you.
 
-Всё оружие — копии предметов самой игры под новыми номерами: модели мечей и топоров, прочность и уровень берутся
-у оружия игры того же тира. Щиты, иконки и анимации — свои.
+Every weapon is a copy of one of the game's own items under a new id: sword and axe models, durability and level are
+taken from the game's weapon of the same tier. Shields, icons and animations are the mod's own.
 
-Версия: 0.12.2.
+Version: 0.12.2.
 
-## Оружие
+In-game names and descriptions are in Russian.
 
-### Меч и щит
+## Weapons
 
-| Тир | Оружие | Кнопки |
+### Sword and shield
+
+| Tier | Weapon | Keys |
 |---|---|---|
-| T03 | Медный меч и щит | ЛКМ, Q |
-| T04 | Беспощадный медный меч и щит | ЛКМ, Q |
-| T05 | Железный меч и щит | ЛКМ, Q, E |
-| T06 | Беспощадный железный меч и щит | ЛКМ, Q, E |
-| T07 | Меч и щит из тёмного серебра | ЛКМ, Q, E |
-| T08 | Кровавый меч и щит | ЛКМ, Q, E |
-| T06 | Фамильный меч и щит | ЛКМ, Q, E, случайные свойства |
-| T08 | Фамильный меч и щит (улучшенный) | ЛКМ, Q, E, случайные свойства |
-| T08 | «Костяной страж» (легендарный) | ЛКМ, усиленные Q и E |
+| T03 | Copper sword and shield | LMB, Q |
+| T04 | Merciless copper sword and shield | LMB, Q |
+| T05 | Iron sword and shield | LMB, Q, E |
+| T06 | Merciless iron sword and shield | LMB, Q, E |
+| T07 | Dark silver sword and shield | LMB, Q, E |
+| T08 | Sanguine sword and shield | LMB, Q, E |
+| T06 | Ancestral sword and shield | LMB, Q, E, random properties |
+| T08 | Ancestral sword and shield (greater) | LMB, Q, E, random properties |
+| T08 | "Bone Guardian" (legendary) | LMB, empowered Q and E |
 
-- **ЛКМ** — три удара мечом подряд.
-- **Q «Парирование»** — секунда блока спереди: удары и снаряды останавливаются, бьющий вблизи оглушается.
-- **E «Удар щитом»** — рывок с ударом и барьер на несколько секунд.
-- Сила атаки чуть ниже, чем у меча игры того же тира, зато оружие прибавляет здоровье.
-- У «Костяного стража» парирование лечит и отражает снаряды в стрелка, а рывок прикрывает щитом.
+- **LMB** — three sword strikes in a row.
+- **Q "Parry"** — one second of block to the front: strikes and projectiles are stopped, a melee attacker is stunned.
+- **E "Shield Bash"** — a dash with a strike, and a barrier for a few seconds.
+- Attack power is slightly lower than the game's sword of the same tier, but the weapon adds health.
+- With "Bone Guardian" the parry heals and sends projectiles back at the shooter, and the dash is covered by the
+  shield.
 
-### Метательные топоры
+### Throwing axes
 
-| Тир | Оружие | Кнопки |
+| Tier | Weapon | Keys |
 |---|---|---|
-| T01 | Костяные метательные топоры | ЛКМ |
-| T02 | Усиленные костяные метательные топоры | ЛКМ |
-| T03 | Медные метательные топоры | ЛКМ, Q |
-| T04 | Беспощадные медные метательные топоры | ЛКМ, Q |
-| T05 | Железные метательные топоры | ЛКМ, Q, E |
-| T06 | Беспощадные железные метательные топоры | ЛКМ, Q, E |
-| T07 | Метательные топоры из тёмного серебра | ЛКМ, Q, E |
-| T08 | Кровавые метательные топоры | ЛКМ, Q, E |
-| T06 | Фамильные метательные топоры | ЛКМ, Q, E, случайные свойства |
-| T08 | Фамильные метательные топоры (улучшенные) | ЛКМ, Q, E, случайные свойства |
-| T08 | «Багровый вихрь» (легендарные) | ЛКМ, усиленные Q и E |
+| T01 | Bone throwing axes | LMB |
+| T02 | Reinforced bone throwing axes | LMB |
+| T03 | Copper throwing axes | LMB, Q |
+| T04 | Merciless copper throwing axes | LMB, Q |
+| T05 | Iron throwing axes | LMB, Q, E |
+| T06 | Merciless iron throwing axes | LMB, Q, E |
+| T07 | Dark silver throwing axes | LMB, Q, E |
+| T08 | Sanguine throwing axes | LMB, Q, E |
+| T06 | Ancestral throwing axes | LMB, Q, E, random properties |
+| T08 | Ancestral throwing axes (greater) | LMB, Q, E, random properties |
+| T08 | "Crimson Whirl" (legendary) | LMB, empowered Q and E |
 
-- **ЛКМ «Бросок топора»** — топор летит по прямой, после попадания возвращается по дуге. Поймал — следующий бросок
-  без перезарядки и прибавка к урону (копится до 5 раз).
-- **Q «Зазубренный бросок»** — топор застревает в цели на 5 секунд и вызывает кровотечение, потом возвращается.
-  Застрявший топор виден в цели.
-- **E «Вырывание»** — отскок назад; все застрявшие топоры вырываются, цель получает удар и замедляется.
-- У «Багрового вихря» застрявший топор поджигает цель, а вырванный даёт один раскалённый бросок.
+- **LMB "Axe Throw"** — the axe flies straight and, after a hit, comes back in an arc. Catch it and the next throw
+  has no cooldown and deals more damage (stacks up to 5 times).
+- **Q "Barbed Throw"** — the axe sticks in the target for 5 seconds and makes it bleed, then comes back. The stuck
+  axe is visible in the target.
+- **E "Rip Out"** — a hop back; every stuck axe is torn out, the target takes a hit and is slowed.
+- With "Crimson Whirl" a stuck axe sets the target on fire, and a torn-out axe gives one heated throw.
 
-## Как получить
+## How to get them
 
-Рецепты стоят в станках самой игры и открываются так же, как рецепт меча (для «Меча и щита») или топора (для
-метательных топоров) того же тира: медные, железные и из тёмного серебра — сразу со станком, «беспощадные» и кровавые —
-после того же исследования, что и у оружия игры.
+The recipes sit in the game's own stations and unlock the same way as the game's sword recipe (for sword and shield)
+or axe recipe (for throwing axes) of the same tier: copper, iron and dark silver come with the station, "merciless"
+and sanguine ones need the same research as the game's weapon.
 
-| Тир | Станок | Меч и щит | Метательные топоры |
+| Tier | Station | Sword and shield | Throwing axes |
 |---|---|---|---|
-| T01 | Простой верстак | — | 16 костей |
-| T02 | Простой верстак | — | костяные топоры, 4 доски, 128 камня |
-| T03 | Простой верстак | 16 медных слитков, 8 досок | то же |
-| T04 | Простой верстак | медный меч и щит, 2 грубых сапфира, 12 точильных камней, 4 кожи | медные топоры, 2 грубых рубина, 12 точильных камней, 4 кожи |
-| T05 | Кузница | 12 железных слитков, 8 досок | то же |
-| T06 | Кузница | железный меч и щит, сапфир, 4 большие эссенции крови, 4 укреплённые доски | железные топоры, рубин, 4 большие эссенции, 4 укреплённые доски |
-| T07 | Наковальня | 12 слитков тёмного серебра, 8 укреплённых досок, первородная эссенция | то же |
-| T08 | Наковальня | оружие T07, безупречный сапфир, 12 золотых слитков | оружие T07, безупречный рубин, 12 золотых слитков |
-| Фамильное T06 | Кузница | оружие T06, 4 сапфира, 12 больших эссенций | оружие T06, 4 рубина, 12 больших эссенций |
-| Фамильное T08 | Наковальня | оружие T08, 4 безупречных сапфира, 4 первородные эссенции, 12 золотых слитков | оружие T08, 4 безупречных рубина, 4 первородные эссенции, 12 золотых слитков |
-| Легендарное | Наковальня | фамильное T08, 8 слёз оникса, 8 первородных эссенций | то же |
+| T01 | Simple Workbench | — | 16 bones |
+| T02 | Simple Workbench | — | bone axes, 4 planks, 128 stone |
+| T03 | Simple Workbench | 16 copper ingots, 8 planks | same |
+| T04 | Simple Workbench | copper sword and shield, 2 crude sapphires, 12 whetstones, 4 leather | copper axes, 2 crude rubies, 12 whetstones, 4 leather |
+| T05 | Smithy | 12 iron ingots, 8 planks | same |
+| T06 | Smithy | iron sword and shield, 1 sapphire, 4 greater blood essences, 4 reinforced planks | iron axes, 1 ruby, 4 greater blood essences, 4 reinforced planks |
+| T07 | Anvil | 12 dark silver ingots, 8 reinforced planks, 1 primal blood essence | same |
+| T08 | Anvil | the T07 weapon, 1 flawless sapphire, 12 gold ingots | the T07 weapon, 1 flawless ruby, 12 gold ingots |
+| Ancestral T06 | Smithy | the T06 weapon, 4 sapphires, 12 greater blood essences | the T06 weapon, 4 rubies, 12 greater blood essences |
+| Ancestral T08 | Anvil | the T08 weapon, 4 flawless sapphires, 4 primal blood essences, 12 gold ingots | the T08 weapon, 4 flawless rubies, 4 primal blood essences, 12 gold ingots |
+| Legendary | Anvil | the ancestral T08 weapon, 8 onyx tears, 8 primal blood essences | same |
 
-Рецепты T01–T08 повторяют рецепты игры (материалы, время). Цены фамильного и легендарного оружия — свои: в игре у
-такого оружия рецептов нет. Все рецепты записаны в файлах оружия (`Shared/Packs/*.json`, раздел `recipe`) и там же
-меняются.
+The T01–T08 recipes repeat the game's recipes (materials, time). The prices of ancestral and legendary weapons are
+the mod's own: the game has no recipes for such weapons. Every recipe is written in the weapon files
+(`Shared/Packs/*.json`, section `recipe`) and can be changed there.
 
-## Установка
+## Installation
 
-Нужны BepInEx (IL2CPP) для V Rising и VampireCommandFramework на сервере.
+Requires BepInEx (IL2CPP) for V Rising, and VampireCommandFramework on the server.
 
-- Сервер: `SwordShield.dll` в `BepInEx/plugins` сервера.
-- Клиент: `SwordShieldClient.dll` в `BepInEx/plugins` игры. Клиентская часть обязательна каждому игроку: без неё
-  игра не знает предметов мода.
+- Server: put `SwordShield.dll` into the server's `BepInEx/plugins`.
+- Client: put `SwordShieldClient.dll` into the game's `BepInEx/plugins`. Every player needs the client part: without
+  it the game does not know the mod's items.
 
-Версии двух частей должны совпадать: при входе обе пишут в журнал отпечаток файлов оружия, он должен быть одинаковым.
+The two parts must be the same version: on start both write a fingerprint of the weapon files to the log, and the two
+must match.
 
-Мир, в котором уже есть оружие мода, без мода может не загрузиться. Перед установкой и перед удалением сделай копию мира.
+A world that already holds the mod's weapons may not load without the mod. Back up the world before installing and
+before removing it.
 
-## Команды
+## Commands
 
-Команды только для администраторов (отладка):
+Admin-only commands (for debugging):
 
-- `.ss give <что>` — положить оружие в сумку: `3`–`8`, `a6`, `a8`, `u` — меч и щит; `ax1`–`ax8`, `axa6`, `axa8`,
-  `axu8` — метательные топоры.
-- `.ss flash [N | set N | set 0]` — выбрать эффект при поимке топора.
+- `.ss give <what>` — put a weapon into the bag: `3`–`8`, `a6`, `a8`, `u` for sword and shield; `ax1`–`ax8`, `axa6`,
+  `axa8`, `axu8` for throwing axes.
+- `.ss flash [N | set N | set 0]` — pick the effect shown when an axe is caught.
 
-Для всех игроков: `.ss info` — краткая справка.
+For every player: `.ss info` — a short help.
 
-## Настройки клиента
+## Client settings
 
-Файл `BepInEx/config/local.swordshield.client.cfg`, читается на ходу:
+The file `BepInEx/config/local.swordshield.client.cfg`, re-read while playing:
 
-- `[Look]` — анимации, стойка, показ щита.
-- `[Shield]` — размер и положение щита на руке.
-- `[StuckAxe]` — топор, застрявший в цели: высота, вынос, наклон, насколько утоплен; `BladeOut` разворачивает его
-  другим концом.
+- `[Look]` — animations, stance, whether the shield is shown.
+- `[Shield]` — size and place of the shield on the arm.
+- `[StuckAxe]` — the axe stuck in a target: height, offset, tilt, how deep it sits; `BladeOut` turns it the other
+  way round.
 
-## Сборка
+## Building
 
 ```
-dotnet build SwordShield.Server.csproj -c Release -p:ServerDir="X:\путь\к\серверу"
-dotnet build SwordShield.Client.csproj -c Release -p:ClientDir="X:\путь\к\игре\VRising"
+dotnet build SwordShield.Server.csproj -c Release -p:ServerDir="X:\path\to\server"
+dotnet build SwordShield.Client.csproj -c Release -p:ClientDir="X:\path\to\VRising"
 ```
 
-Проекты собираются без NuGet: на BepInEx и сгенерированные сборки игры (`BepInEx/interop`) ссылаются из папки
-сервера и игры. Готовые файлы: `bin/Server/SwordShield.dll` и `bin/Client/SwordShieldClient.dll`.
+The projects build without NuGet: BepInEx and the generated game assemblies (`BepInEx/interop`) are referenced from
+the server and game folders. Output: `bin/Server/SwordShield.dll` and `bin/Client/SwordShieldClient.dll`.
 
-## Что где лежит
+## Layout
 
-- `Shared/` — общее для обеих частей: копии предметов и способностей, файлы оружия (`Packs/*.json`), рецепты.
-- `Server/` — возврат топоров, отражение снарядов, команды, самопроверки (`SWORDSHIELD_SELFTEST`).
-- `Client/` — щит на руке, анимации, иконки и названия, топор в цели; `Client/Assets` — иконки и модели щитов.
-- `web/` — страница для подгонки щита и анимаций.
-- `tools/` — подготовка моделей щитов (Blender).
-- `docs/JOURNAL.md` — рабочий журнал разработки по версиям.
+- `Shared/` — common to both parts: copies of items and abilities, weapon files (`Packs/*.json`), recipes.
+- `Server/` — returning axes, reflected projectiles, commands, self-tests (`SWORDSHIELD_SELFTEST`).
+- `Client/` — the shield on the arm, animations, icons and names, the axe in a target; `Client/Assets` — icons and
+  shield models.
+- `web/` — a page for fitting the shield and the animations.
+- `tools/` — preparing shield models (Blender).
+- `docs/JOURNAL.md` — the development journal by version (in Russian).
