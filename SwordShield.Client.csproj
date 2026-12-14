@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    SwordShield, CLIENT part: holds the same copies as the server and gives them their own names.
+    Output: bin\Client\SwordShieldClient.dll, for the game client's BepInEx\plugins (never the server's).
+
+    Builds fully offline against the DLLs of the local game client (read only):
+      <ClientDir>\BepInEx\core     (BepInEx, Harmony, Il2CppInterop)
+      <ClientDir>\BepInEx\interop  (generated game assemblies)
+    Build:  dotnet build SwordShield.Client.csproj -c Release     (another client: -p:ClientDir="X:\...\VRising")
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>SwordShieldClient</AssemblyName>
+    <RootNamespace>SwordShield</RootNamespace>
+    <Version>0.5.0</Version>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputPath>bin\Client\</OutputPath>
+    <BaseIntermediateOutputPath>obj\Client\</BaseIntermediateOutputPath>
+    <NuGetAudit>false</NuGetAudit>
+    <ClientDir Condition="'$(ClientDir)' == ''">D:\SteamLibrary\steamapps\common\VRising</ClientDir>
+    <NoWarn>$(NoWarn);MSB3277;CS1701;CS1702;CS0436</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Shared\*.cs" />
+    <EmbeddedResource Include="Shared\Packs\*.json" LogicalName="SwordShield.Packs.%(Filename)%(Extension)" />
+    <Compile Include="Client\*.cs" />
+    <Compile Include="Client\Anim\*.cs" />
+    <!-- (0.2.0) his icons and his shield, carried inside the DLL (tools/make_client_assets.py) -->
+    <EmbeddedResource Include="Client\Assets\*" LogicalName="SwordShield.Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(ClientDir)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(ClientDir)\BepInEx\core\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(ClientDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(ClientDir)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(ClientDir)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(ClientDir)\BepInEx\core\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(ClientDir)\BepInEx\interop\*.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

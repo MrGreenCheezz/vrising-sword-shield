@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Меч и щит — удары и оружие</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header>
+  <b>Меч и щит</b>
+  <select id="weapon" title="Оружие"></select>
+  <span id="state" class="muted"></span>
+  <span class="grow"></span>
+  <button id="reload" title="Перечитать файл, изменения пропадут">Отменить изменения</button>
+  <button id="save" class="primary">Сохранить</button>
+</header>
+<main>
+  <aside id="left">
+    <h3>Удары</h3>
+    <div id="strikes"></div>
+    <h3>Анимации игры <span id="gameCount" class="muted"></span></h3>
+    <div class="gameFilter">
+      <select id="gameKind" title="Оружие вампира"></select>
+      <label><input type="checkbox" id="gameAttacks" checked> только удары</label>
+    </div>
+    <input type="text" id="gameSearch" placeholder="поиск: swing, stab, block…">
+    <div id="gameList"></div>
+    <h3>Оружие</h3>
+    <div id="weaponForm"></div>
+    <h3>Тексты способностей</h3>
+    <div id="groupForm"></div>
+  </aside>
+  <section id="center">
+    <div id="view"></div>
+    <div id="bar">
+      <button id="play" title="Пробел">▶</button>
+      <button id="toStart" title="В начало (Home)">⏮</button>
+      <button id="back" title="Кадр назад (←)">◀</button>
+      <button id="fwd" title="Кадр вперёд (→)">▶|</button>
+      <span class="muted">скорость</span>
+      <span id="speeds"></span>
+      <label><input type="checkbox" id="loop" checked> по кругу</label>
+      <label><input type="checkbox" id="showTrail" checked> путь клинка или щита</label>
+      <span class="grow"></span>
+      <span id="clock" class="mono"></span>
+    </div>
+    <canvas id="timeline" height="86"></canvas>
+    <div id="legend" class="muted">
+      <span class="sw hit"></span> удар в анимации (тяни края)
+      <span class="sw dmg"></span> урон, след и звук игры
+      <span class="sw next"></span> можно следующий удар
+      <span class="sw head"></span> сейчас (тяни)
+      <span class="sw speed"></span> скорость клинка (щита в ударах щитом)
+      <span class="sw skey"></span> поправка щита
+    </div>
+    <div id="legendGame" class="muted" hidden>
+      <span class="sw antip"></span> замах (Antip)
+      <span class="sw exec"></span> удар (Exec): игра наносит урон в начале этой части
+      <span class="sw post"></span> возврат (Post)
+      <span class="sw head"></span> сейчас (тяни)
+      <span class="sw speed"></span> скорость клинка
+    </div>
+  </section>
+  <aside id="right">
+    <h3 id="strikeTitle">Удар</h3>
+    <div id="strikeForm"></div>
+    <div id="verdict"></div>
+    <h3>Щит <span id="shieldWeapon" class="muted"></span></h3>
+    <div id="shieldForm"></div>
+    <h3 id="shieldKeysTitle">Щит в этом ударе</h3>
+    <div id="shieldKeys"></div>
+    <h3>Другие числа этой способности</h3>
+    <div id="otherForm"></div>
+  </aside>
+</main>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

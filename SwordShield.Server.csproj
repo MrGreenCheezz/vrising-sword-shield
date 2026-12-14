@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    SwordShield, SERVER part: new stations made as copies of the game's prefabs under new GUIDs.
+    Output: bin\Server\SwordShield.dll, for server\BepInEx\plugins.
+    The game client needs the client part (SwordShield.Client.csproj -> SwordShieldClient.dll).
+
+    Builds fully offline against the DLLs of the local dedicated server (read only):
+      ..\..\server\BepInEx\core     (BepInEx, Harmony, Il2CppInterop)
+      ..\..\server\BepInEx\interop  (generated game assemblies)
+      ..\..\server\BepInEx\plugins  (VampireCommandFramework)
+    Build:  dotnet build SwordShield.Server.csproj -c Release
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>SwordShield</AssemblyName>
+    <RootNamespace>SwordShield</RootNamespace>
+    <Version>0.5.0</Version>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputPath>bin\Server\</OutputPath>
+    <BaseIntermediateOutputPath>obj\Server\</BaseIntermediateOutputPath>
+    <NuGetAudit>false</NuGetAudit>
+    <ServerDir Condition="'$(ServerDir)' == ''">$(MSBuildProjectDirectory)\..\..\server</ServerDir>
+    <NoWarn>$(NoWarn);MSB3277;CS1701;CS1702;CS0436</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Shared\*.cs" />
+    <EmbeddedResource Include="Shared\Packs\*.json" LogicalName="SwordShield.Packs.%(Filename)%(Extension)" />
+    <Compile Include="Server\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(ServerDir)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(ServerDir)\BepInEx\core\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(ServerDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(ServerDir)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(ServerDir)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(ServerDir)\BepInEx\core\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(ServerDir)\BepInEx\interop\*.dll" Private="false" />
+    <Reference Include="$(ServerDir)\BepInEx\plugins\VampireCommandFramework.dll" Private="false" />
+  </ItemGroup>
+
+</Project>
