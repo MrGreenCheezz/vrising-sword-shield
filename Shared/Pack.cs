@@ -60,6 +60,8 @@ internal static class Pack
         // AbilityCastSequenceData list is taken from that prefab (a server has no such list: nothing changes there)
         public int CastSequenceFrom;
         public string CastSequenceFromName;
+        /// <summary>(0.12.1, his «убрать эффект атаки от оригинальных топоров») The cast shows no swing trail and plays no swing sound: the client's list is emptied.</summary>
+        public bool NoCastSequence;
         /// <summary>(0.8.0) A legendary item's roll template (LegendaryItemGeneratorTemplate) taken from another game item.</summary>
         public int RollsFrom;
         /// <summary>(0.9.0) The properties of ours this legendary item always has: the first for the ability on Q, the second for E.</summary>
@@ -359,6 +361,7 @@ internal static class Pack
                 foreach (JsonElement s in Arr(e, "starts")) c.Starts.Add(s.GetString());
                 c.CastSequenceFrom = Int(e, "castSequenceFrom", 0);
                 c.CastSequenceFromName = Str(e, "castSequenceFromName");
+                c.NoCastSequence = Bool(e, "noCastSequence");
                 c.RollsFrom = Int(e, "rollsFrom", 0);
                 c.RollsFromName = Str(e, "rollsFromName");
                 foreach (JsonElement m in Arr(e, "abilityMods")) c.AbilityMods.Add(m.GetString());

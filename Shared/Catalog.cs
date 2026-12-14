@@ -232,7 +232,7 @@ internal static class Catalog
                 byItem.TryGetValue(c.Name, out Weapon weapon);
                 string kind = c.Recipe != null ? "recipe" : weapon != null ? (weapon.Item == c.Name ? "item" : "equipbuff") : move != null ? "cast" : c.Starts.Count > 0 || c.Refs.Count > 0 && c.Set.Count == 0 ? "group" : "effect";
                 def.Tag = new Tag { Kind = kind, Move = move, Weapon = weapon, Entry = c };
-                if (c.Set.Count > 0 || c.Remove.Count > 0 || c.Slots != null || c.Starts.Count > 0 || c.SpawnOnCast.Count > 0 || c.CastSequenceFrom != 0 || c.RollsFrom != 0 || c.AbilityMods.Count > 0
+                if (c.Set.Count > 0 || c.Remove.Count > 0 || c.Slots != null || c.Starts.Count > 0 || c.SpawnOnCast.Count > 0 || c.CastSequenceFrom != 0 || c.NoCastSequence || c.RollsFrom != 0 || c.AbilityMods.Count > 0
                     || c.StatScale.Count > 0 || c.StatAdd.Count > 0 || c.Consume.Count > 0 || c.AlsoApply.Count > 0 || c.OnConsume.Count > 0
                     || c.StatReplace.Count > 0 || c.ClearApply.Count > 0 || c.Recipe != null)
                     def.Edit = copy => Apply(copy, entry);
@@ -301,6 +301,7 @@ internal static class Catalog
         if (e.Starts.Count > 0) { StartWith(copy, e.Starts); if (copy.Problem != null) return; }
         foreach (Pack.SpawnEntry s in e.SpawnOnCast) { SpawnOnCast(copy, s.Prefab); if (copy.Problem != null) return; }
         if (e.CastSequenceFrom != 0) { CastSequenceFrom(copy, e.CastSequenceFrom); if (copy.Problem != null) return; }
+        if (e.NoCastSequence) { NoCastSequence(copy); if (copy.Problem != null) return; }
         if (e.RollsFrom != 0) { RollsFrom(copy, e.RollsFrom); if (copy.Problem != null) return; }
         if (e.AbilityMods.Count > 0) { AbilityMods(copy, e.AbilityMods); if (copy.Problem != null) return; }
         if (e.StatScale.Count > 0 || e.StatAdd.Count > 0) { Stats(copy, e); if (copy.Problem != null) return; }
@@ -599,6 +600,23 @@ internal static class Catalog
     /// of the combo. Our third strike plays animation A, so it takes the list of the game's FIRST cast. A server's
     /// prefabs have no such list (analysis/spells/catalog.tsv): there this does nothing.
     /// </summary>
+    /// <summary>
+    /// (0.12.1) A throw is no swing: the copy of a melee cast loses the client's list of swing sequences (trail and
+    /// sound). A server's prefab has no such list: nothing to do there.
+    /// </summary>
+    static unsafe void NoCastSequence(Copy copy)
+    {
+        const string List = "AbilityCastSequenceData";
+        Raw.Comp mine = Raw.Find(copy.Entity, List);
+        if (mine.Name == null) { SequenceNotes.Add($"{copy.Name}: no {List} here: a server, nothing to do"); return; }
+        int before = mine.Data == null ? 0 : mine.Length;
+        Tools.Resize(copy.Entity, List, 0, out _);
+        Raw.Comp now = Raw.Find(copy.Entity, List);
+        int left = now.Data == null ? 0 : now.Length;
+        if (left != 0) { SequenceNotes.Add($"{copy.Name}: swing trail NOT removed: {left} of {before} sequences stayed"); return; }   // a look only: the weapon works either way
+        SequenceNotes.Add($"{copy.Name}: swing trail and sound removed: {before} -> 0 sequences");
+    }
+
     static unsafe void CastSequenceFrom(Copy copy, int game)
     {
         const string List = "AbilityCastSequenceData";

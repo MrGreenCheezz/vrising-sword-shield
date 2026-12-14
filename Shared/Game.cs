@@ -9,7 +9,7 @@ namespace SwordShield;
 internal static class ModInfo
 {
     public const string NAME = "SwordShield";
-    public const string VERSION = "0.12.0";
+    public const string VERSION = "0.12.1";
 }
 
 /// <summary>The world the mod works in (the server's world, or on a client the world of the current session) and its prefab registry.</summary>
