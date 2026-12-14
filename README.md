@@ -135,3 +135,8 @@ the server and game folders. Output: `bin/Server/SwordShield.dll` and `bin/Clien
 - `web/` — a page for fitting the shield and the animations.
 - `tools/` — preparing shield models (Blender).
 - `docs/JOURNAL.md` — the development journal by version (in Russian).
+
+## License
+
+MIT, see `LICENSE`. The bundled three.js in `web/vendor/three` keeps its own license. V Rising and its assets belong to
+Stunlock Studios; this mod ships none of the game's files.
